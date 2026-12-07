@@ -1,0 +1,146 @@
+{
+  "name": "SkillMe W1: Order Status Tool-Calling Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "43fb3155-bd97-446e-b674-0ccd3db347b2",
+      "name": "When chat message received",
+      "webhookId": "02eb5886-001b-4a30-b165-674eafd1333b"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful support assistant. Always use the lookup_order_status tool when asked about an order. Never guess an order status. If the tool returns \"not found\", inform the user clearly."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b5e70cc6-3a5a-46f8-83b8-a06c1b30c596",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        192
+      ],
+      "id": "adaf267b-f94b-4181-b673-0357578ecc94",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "uH28ITAMWMHrMJph",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Look up the current shipping status, carrier, and ETA of an order by its order ID.",
+        "jsCode": "const orders = {\n  A123: { status: \"Shipped\", carrier: \"DHL\", eta: \"2026-12-10\" },\n  B456: { status: \"Processing\", carrier: \"Pending\", eta: \"2026-12-12\" },\n  C789: { status: \"Delivered\", carrier: \"FedEx\", eta: \"2026-12-05\" },\n  D101: { status: \"Out for Delivery\", carrier: \"TCS\", eta: \"Today\" },\n  E202: { status: \"Cancelled\", carrier: \"N/A\", eta: \"N/A\" }\n};\n\nconst id = String(query.order_id || query || \"\").trim().toUpperCase();\nif (!orders[id]) {\n  return JSON.stringify({ order_id: id, status: \"not found\" });\n}\nreturn JSON.stringify({ order_id: id, ...orders[id] });"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        432,
+        192
+      ],
+      "id": "dfe734ab-f577-4c1e-8aba-4951da08e621",
+      "name": "Code Tool"
+    },
+    {
+      "parameters": {
+        "content": "##SkillMe Week 1: lookup_order_status tool call (test known + unknown IDs)",
+        "height": 80,
+        "color": "#F0BCBC"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        80
+      ],
+      "id": "5d6e8e8c-ffc9-4788-b9e4-c2e24fc0e16e",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "##Sample orders: A123 (shipped DHL, arrives Dec 10, 2026) + unknown IDs return not found",
+        "height": 80,
+        "color": "#AAE3EE"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        608,
+        80
+      ],
+      "id": "9ec5187b-bf72-4c50-b08b-20977dd387b1",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "75b2c7c5-f14e-411d-9ad6-967b72edf019",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0d99979a945ba715b7452f611a2034a0e0a91336e499c7fb99b5d122ef176ae6"
+  },
+  "nodeGroups": [],
+  "id": "2WuRhO6a3oeJP39l",
+  "tags": []
+}
