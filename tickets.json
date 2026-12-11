@@ -1,0 +1,83 @@
+[
+  {
+    "id": "T1001",
+    "subject": "Refund request for a recent delivery",
+    "body": "Hello, my blender arrived last week and I would like to request a refund. My order number is C789.",
+    "customer_email": "maya.chen@example.com",
+    "order_id": "C789"
+  },
+  {
+    "id": "T1002",
+    "subject": "Can I still return my order?",
+    "body": "I only just noticed the refund policy. The shoes were delivered a few months ago. Please refund order F303 if possible.",
+    "customer_email": "oliver.reed@example.com",
+    "order_id": "F303"
+  },
+  {
+    "id": "T1003",
+    "subject": "Refund for order that is not in my account",
+    "body": "I was charged for this purchase and need a refund. The order number on my note is X999.",
+    "customer_email": "nina.patel@example.com",
+    "order_id": "X999"
+  },
+  {
+    "id": "T1004",
+    "subject": "Tracking has not updated",
+    "body": "The tracking page for order A123 has not changed since yesterday. Could you tell me whether it is still on the way?",
+    "customer_email": "sam.wilson@example.com",
+    "order_id": "A123"
+  },
+  {
+    "id": "T1005",
+    "subject": "Checkout page crashes",
+    "body": "The app crashes with an error whenever I try to pay. It also happened while I was checking out order B456.",
+    "customer_email": "elena.garcia@example.com",
+    "order_id": "B456"
+  },
+  {
+    "id": "T1006",
+    "subject": "Please update my contact details",
+    "body": "I changed my phone number and would like to know how to update it on my profile. This is not urgent.",
+    "customer_email": "liam.jones@example.com"
+  },
+  {
+    "id": "T1007",
+    "subject": "Package says delivered but I have not received it",
+    "body": "Tracking says order A123 was delivered to my door today, but the carrier page also says it is still in transit. I checked the porch and nothing is there.",
+    "customer_email": "zoe.brown@example.com",
+    "order_id": "A123"
+  },
+  {
+    "id": "T1008",
+    "subject": "Something is wrong",
+    "body": "It still is not right after the last update. Can someone take a look?",
+    "customer_email": "noah.kim@example.com"
+  },
+  {
+    "id": "T1009",
+    "subject": "Refund request for final-sale item",
+    "body": "I changed my mind about the final-sale item from order G404. Can you refund the charge?",
+    "customer_email": "ava.martinez@example.com",
+    "order_id": "G404"
+  },
+  {
+    "id": "T1010",
+    "subject": "Where is my cancelled order?",
+    "body": "I cancelled order E202 but the tracking page still shows no update. Please explain what happened.",
+    "customer_email": "ethan.davis@example.com",
+    "order_id": "E202"
+  },
+  {
+    "id": "T1011",
+    "subject": "Sign-in error on my order",
+    "body": "The website keeps showing a login error when I try to check order A123. I can sign in on my phone but not my laptop.",
+    "customer_email": "isabella.moore@example.com",
+    "order_id": "A123"
+  },
+  {
+    "id": "T1012",
+    "subject": "Question about the product manual",
+    "body": "Could you send me instructions for cleaning the reusable water bottle? I could not find the manual in the package.",
+    "customer_email": "lucas.thompson@example.com"
+  }
+]
